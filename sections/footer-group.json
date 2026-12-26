@@ -35,8 +35,8 @@
           "type": "social",
           "settings": {
             "heading": "Follow us",
-            "facebook_url": "",
-            "instagram_url": "",
+            "facebook_url": "shopify://pages/contact",
+            "instagram_url": "shopify://products/gift-card",
             "tiktok_url": "",
             "pinterest_url": "",
             "youtube_url": "",
