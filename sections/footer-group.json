@@ -1,20 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer group",
   "sections": {
     "footer": {
       "type": "footer",
-      "settings": {
-        "background_color": "#000000",
-        "text_color": "#FFFFFF",
-        "copyright_text": "All rights reserved."
-      },
       "blocks": {
         "footer-links": {
           "type": "link_list",
           "settings": {
             "heading": "Quick links",
-            "menu": ""
+            "menu": "footer"
           }
         },
         "footer-newsletter": {
@@ -30,7 +34,13 @@
         "footer-social": {
           "type": "social",
           "settings": {
-            "heading": "Follow us"
+            "heading": "Follow us",
+            "facebook_url": "",
+            "instagram_url": "",
+            "tiktok_url": "",
+            "pinterest_url": "",
+            "youtube_url": "",
+            "x_url": ""
           }
         },
         "footer-payments": {
@@ -46,8 +56,15 @@
         "footer-newsletter",
         "footer-social",
         "footer-payments"
-      ]
+      ],
+      "settings": {
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "copyright_text": "All rights reserved."
+      }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }
