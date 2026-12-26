@@ -1,9 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ request.locale.iso_code }}">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bayt al oud</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>
+      {{ page_title }}
+      {% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif %}
+      {% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}
+      {% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% if canonical_url %}
+      <link rel="canonical" href="{{ canonical_url }}">
+    {% endif %}
+
+    {% if settings.favicon != blank %}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {% endif %}
+
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    {% if page_description %}
+      <meta property="og:description" content="{{ page_description | escape }}">
+    {% endif %}
+    {% if canonical_url %}
+      <meta property="og:url" content="{{ canonical_url }}">
+    {% endif %}
+    <meta name="twitter:card" content="summary">
+
     {{ 'header.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
     <style>
@@ -38,13 +72,30 @@
       h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-heading);
       }
+
+      .skip-to-content {
+        position: absolute;
+        z-index: 100;
+        top: 0;
+        left: 0;
+        transform: translateY(-100%);
+        background: var(--color-cream);
+        color: var(--color-black);
+        padding: 12px 16px;
+      }
+
+      .skip-to-content:focus {
+        transform: translateY(0);
+      }
     </style>
   </head>
   <body>
+    <a class="skip-to-content" href="#MainContent"> Skip to content </a>
+
     {% sections 'header-group' %}
-    <main>
+    <main id="MainContent" tabindex="-1">
       {{ content_for_layout }}
     </main>
-    <footer><p>This is the footer section. Under construction.</p></footer>
+    {% sections 'footer-group' %}
   </body>
 </html>

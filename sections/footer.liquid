@@ -1,0 +1,22 @@
+<footer class="footer">
+  <p>
+    &copy; {{ 'now' | date: '%Y' }}
+    {{ shop.name }}. {{ section.settings.copyright_text }}
+  </p>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "All rights reserved."
+    }
+  ]
+}
+{% endschema %}
