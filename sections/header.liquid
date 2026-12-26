@@ -1,11 +1,12 @@
 <header class="header">
-  <a style="color: inherit; text-decoration: none" href="{{ routes.root_url }}">
+  <a class="header__logo" href="{{ routes.root_url }}">
     {% if settings.logo %}
-      {{ settings.logo }}
+      {{ settings.logo | image_url: width: 320 | image_tag: widths: '80,160,240,320', class: 'header__logo-image' }}
     {% else %}
       {{ shop.name }}
     {% endif %}
   </a>
+
   {% if section.settings.menu != blank and section.settings.menu.links.size > 0 %}
     <nav class="header__navigation" aria-label="Primary navigation">
       <ul class="header__menu">
@@ -41,7 +42,117 @@
       </ul>
     </nav>
   {% endif %}
+
+  <div class="header__actions">
+    <a class="header__action" href="{{ routes.search_url }}" aria-label="Search">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </a>
+
+    <a
+      class="header__action header__cart"
+      href="{{ routes.cart_url }}"
+      aria-label="Cart with {{ cart.item_count }} items"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="10" cy="20" r="1.5" fill="currentColor"></circle>
+        <circle cx="18" cy="20" r="1.5" fill="currentColor"></circle>
+      </svg>
+      <span class="header__cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+    </a>
+
+    {% if section.settings.menu != blank and section.settings.menu.links.size > 0 %}
+      <details class="header__drawer">
+        <summary class="header__drawer-toggle" aria-label="Open menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </summary>
+
+        <div class="header__drawer-panel">
+          <div class="header__drawer-header">
+            <p>Menu</p>
+            <button class="header__drawer-close" type="button" aria-label="Close menu">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                <path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </button>
+          </div>
+
+          <nav aria-label="Mobile navigation">
+            <ul class="header__drawer-menu">
+              {% for link in section.settings.menu.links %}
+                <li>
+                  {% if link.links.size > 0 %}
+                    <details class="header__drawer-submenu">
+                      <summary>
+                        {{ link.title }}
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                          <path d="m8 10 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </summary>
+                      <ul>
+                        {% for child_link in link.links %}
+                          <li>
+                            <a
+                              href="{{ child_link.url }}"
+                              {% if child_link.active %}
+                                aria-current="page"
+                              {% endif %}
+                            >
+                              {{ child_link.title }}
+                            </a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    </details>
+                  {% else %}
+                    <a
+                      href="{{ link.url }}"
+                      {% if link.active %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{ link.title }}
+                    </a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </div>
+      </details>
+    {% endif %}
+  </div>
 </header>
+
+<script>
+  (() => {
+    const drawer = document.querySelector('.header__drawer');
+    if (!drawer) return;
+
+    const closeButton = drawer.querySelector('.header__drawer-close');
+
+    closeButton?.addEventListener('click', () => {
+      drawer.open = false;
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        drawer.open = false;
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        drawer.open = false;
+      }
+    });
+  })();
+</script>
 
 {% schema %}
 {
