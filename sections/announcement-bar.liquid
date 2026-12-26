@@ -1,0 +1,17 @@
+<div class="announcment-bar">
+  <p>{{ section.settings['announcment-bar'] }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Announcment-bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcment-bar",
+      "label": "Announcment",
+      "default": "Get 20% discount on 5k purchase"
+    }
+  ]
+}
+{% endschema %}

@@ -4,11 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bayt al oud</title>
+    {{ 'header.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
+    <style>
+      {% if settings.heading_font != blank %}
+        {{ settings.heading_font | font_face }}
+      {% endif %}
+      {% if settings.body_font != blank %}
+        {{ settings.body_font | font_face }}
+      {% endif %}
+      :root {
+        --color-black: {{ settings.color_black }};
+        --color-gold: {{ settings.color_gold }};
+        --color-cream: {{ settings.color_cream }};
+        --font-heading: {{ settings.heading_font.family | json }}, {{ settings.heading_font.fallback_families }};
+        --font-body: {{ settings.body_font.family | json }}, {{ settings.body_font.fallback_families }};
+        --logo-image: {% if settings.logo != blank %}url('{{ settings.logo | image_url: width: 600 }}'){% else %}none{% endif %};
+      }
+
+      *{
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+      html , body{
+          height: 100%;
+          width: 100%;
+      }
+
+      body {
+        font-family: var(--font-body);
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+      }
+    </style>
   </head>
   <body>
+    {% sections 'header-group' %}
     <main>
       {{ content_for_layout }}
     </main>
+    <footer><p>This is the footer section. Under construction.</p></footer>
   </body>
 </html>
