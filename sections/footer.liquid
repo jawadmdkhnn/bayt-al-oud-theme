@@ -1,8 +1,150 @@
-<footer class="footer">
-  <p>
-    &copy; {{ 'now' | date: '%Y' }}
-    {{ shop.name }}. {{ section.settings.copyright_text }}
-  </p>
+<footer
+  class="footer"
+  style="--footer-background: {{ section.settings.background_color }}; --footer-text: {{ section.settings.text_color }};"
+>
+  <div class="footer__inner">
+    {% if section.blocks.size > 0 %}
+      <div class="footer__blocks">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'link_list' %}
+              <div class="footer__block footer__block--links" {{ block.shopify_attributes }}>
+                {% if block.settings.heading != blank %}
+                  <h2 class="footer__heading">{{ block.settings.heading }}</h2>
+                {% endif %}
+
+                {% if block.settings.menu != blank %}
+                  <ul class="footer__menu">
+                    {% for link in block.settings.menu.links %}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          {% if link.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ link.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+
+            {% when 'newsletter' %}
+              <div class="footer__block footer__block--newsletter" {{ block.shopify_attributes }}>
+                {% if block.settings.heading != blank %}
+                  <h2 class="footer__heading">{{ block.settings.heading }}</h2>
+                {% endif %}
+                {% if block.settings.text != blank %}
+                  <div class="footer__newsletter-text">{{ block.settings.text }}</div>
+                {% endif %}
+
+                {% form 'customer', id: 'FooterNewsletter', class: 'footer__newsletter-form' %}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <label class="visually-hidden" for="FooterNewsletterEmail-{{ block.id }}"> Email address </label>
+                  <div class="footer__newsletter-row">
+                    <input
+                      id="FooterNewsletterEmail-{{ block.id }}"
+                      type="email"
+                      name="contact[email]"
+                      value="{{ form.email }}"
+                      autocomplete="email"
+                      autocapitalize="off"
+                      placeholder="{{ block.settings.placeholder }}"
+                      required
+                    >
+                    <button type="submit" aria-label="Subscribe">
+                      {{ block.settings.button_label }}
+                    </button>
+                  </div>
+
+                  {% if form.posted_successfully? %}
+                    <p class="footer__form-message" role="status">
+                      {{ block.settings.success_message }}
+                    </p>
+                  {% elsif form.errors %}
+                    <div class="footer__form-message footer__form-message--error" role="alert">
+                      {{ form.errors | default_errors }}
+                    </div>
+                  {% endif %}
+                {% endform %}
+              </div>
+
+            {% when 'social' %}
+              <div class="footer__block footer__block--social" {{ block.shopify_attributes }}>
+                {% if block.settings.heading != blank %}
+                  <h2 class="footer__heading">{{ block.settings.heading }}</h2>
+                {% endif %}
+
+                <ul class="footer__social-links" aria-label="Social media">
+                  {% if block.settings.facebook_url != blank %}
+                    <li>
+                      <a href="{{ block.settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"
+                        >Facebook</a
+                      >
+                    </li>
+                  {% endif %}
+                  {% if block.settings.instagram_url != blank %}
+                    <li>
+                      <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"
+                        >Instagram</a
+                      >
+                    </li>
+                  {% endif %}
+                  {% if block.settings.tiktok_url != blank %}
+                    <li>
+                      <a href="{{ block.settings.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok"
+                        >TikTok</a
+                      >
+                    </li>
+                  {% endif %}
+                  {% if block.settings.pinterest_url != blank %}
+                    <li>
+                      <a href="{{ block.settings.pinterest_url }}" target="_blank" rel="noopener" aria-label="Pinterest"
+                        >Pinterest</a
+                      >
+                    </li>
+                  {% endif %}
+                  {% if block.settings.youtube_url != blank %}
+                    <li>
+                      <a href="{{ block.settings.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube"
+                        >YouTube</a
+                      >
+                    </li>
+                  {% endif %}
+                  {% if block.settings.x_url != blank %}
+                    <li><a href="{{ block.settings.x_url }}" target="_blank" rel="noopener" aria-label="X">X</a></li>
+                  {% endif %}
+                </ul>
+              </div>
+
+            {% when 'payments' %}
+              <div class="footer__block footer__block--payments" {{ block.shopify_attributes }}>
+                {% if block.settings.heading != blank %}
+                  <h2 class="footer__heading">{{ block.settings.heading }}</h2>
+                {% endif %}
+
+                {% if block.settings.show_payment_icons and shop.enabled_payment_types.size > 0 %}
+                  <ul class="footer__payment-icons" role="list" aria-label="Accepted payment methods">
+                    {% for type in shop.enabled_payment_types %}
+                      <li>{{ type | payment_type_svg_tag: class: 'footer__payment-icon' }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="footer__bottom">
+      <p>
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ shop.name }}. {{ section.settings.copyright_text }}
+      </p>
+    </div>
+  </div>
 </footer>
 
 {% schema %}
@@ -12,10 +154,141 @@
   "class": "section-footer",
   "settings": [
     {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
       "type": "text",
       "id": "copyright_text",
       "label": "Copyright text",
       "default": "All rights reserved."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Link list",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Newsletter"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description",
+          "default": "<p>Subscribe for updates and offers.</p>"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Email placeholder",
+          "default": "Email address"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Subscribe"
+        },
+        {
+          "type": "text",
+          "id": "success_message",
+          "label": "Success message",
+          "default": "Thanks for subscribing!"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social links",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Follow us"
+        },
+        {
+          "type": "url",
+          "id": "facebook_url",
+          "label": "Facebook"
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "Instagram"
+        },
+        {
+          "type": "url",
+          "id": "tiktok_url",
+          "label": "TikTok"
+        },
+        {
+          "type": "url",
+          "id": "pinterest_url",
+          "label": "Pinterest"
+        },
+        {
+          "type": "url",
+          "id": "youtube_url",
+          "label": "YouTube"
+        },
+        {
+          "type": "url",
+          "id": "x_url",
+          "label": "X"
+        }
+      ]
+    },
+    {
+      "type": "payments",
+      "name": "Payment icons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "We accept"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_payment_icons",
+          "label": "Show enabled payment icons",
+          "default": true
+        }
+      ]
     }
   ]
 }

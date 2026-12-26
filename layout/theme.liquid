@@ -39,6 +39,7 @@
     <meta name="twitter:card" content="summary">
 
     {{ 'header.css' | asset_url | stylesheet_tag }}
+    {{ 'footer.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
     <style>
       {% if settings.heading_font != blank %}

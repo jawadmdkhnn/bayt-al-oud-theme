@@ -5,8 +5,48 @@
     "footer": {
       "type": "footer",
       "settings": {
+        "background_color": "#000000",
+        "text_color": "#FFFFFF",
         "copyright_text": "All rights reserved."
-      }
+      },
+      "blocks": {
+        "footer-links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick links",
+            "menu": ""
+          }
+        },
+        "footer-newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Newsletter",
+            "text": "<p>Subscribe for updates and offers.</p>",
+            "placeholder": "Email address",
+            "button_label": "Subscribe",
+            "success_message": "Thanks for subscribing!"
+          }
+        },
+        "footer-social": {
+          "type": "social",
+          "settings": {
+            "heading": "Follow us"
+          }
+        },
+        "footer-payments": {
+          "type": "payments",
+          "settings": {
+            "heading": "We accept",
+            "show_payment_icons": true
+          }
+        }
+      },
+      "block_order": [
+        "footer-links",
+        "footer-newsletter",
+        "footer-social",
+        "footer-payments"
+      ]
     }
   },
   "order": ["footer"]
