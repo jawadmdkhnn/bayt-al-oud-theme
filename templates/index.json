@@ -1,8 +1,7 @@
 {
   "sections": {
     "main": {
-      "type": "page",
-      "settings": {}
+      "type": "page"
     }
   },
   "orders": ["main"]
