@@ -13,7 +13,9 @@
   "sections": {
     "announcement-bar": {
       "type": "announcement-bar",
-      "settings": {}
+      "settings": {
+        "announcment-bar": "Get 20% discount on 5k purchase."
+      }
     },
     "header": {
       "type": "header",
