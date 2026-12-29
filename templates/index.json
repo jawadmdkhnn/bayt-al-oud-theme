@@ -12,9 +12,38 @@
     "main": {
       "type": "page",
       "settings": {}
+    },
+    "hero_slideshow_rFPQRz": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_MpFXpH": {
+          "type": "slide",
+          "settings": {
+            "heading": "Discover the art of oud",
+            "text": "<p>Explore fragrances inspired by tradition and elegance.</p>"
+          }
+        },
+        "slide_X6VWQM": {
+          "type": "slide",
+          "settings": {
+            "heading": "How to keep safe oud",
+            "text": "<p>Keep you oud bottle away from the sunlight.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "slide_MpFXpH",
+        "slide_X6VWQM"
+      ],
+      "name": "Hero Slide Show",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 5
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "hero_slideshow_rFPQRz"
   ]
 }
