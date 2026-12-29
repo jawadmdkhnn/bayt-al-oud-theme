@@ -89,6 +89,48 @@
         "heading": "Explore our collections",
         "link_label": "Explore collection"
       }
+    },
+    "testimonials_FEyrmA": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_GttjMP": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>The fragrance is beautiful and long-lasting. I absolutely love it!</p>",
+            "customer_name": "Customer name",
+            "customer_role": "Verified customer",
+            "rating": 5
+          }
+        },
+        "testimonial_44BbBc": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>The fragrance is beautiful and long-lasting. I absolutely love it!</p>",
+            "customer_name": "Customer name",
+            "customer_role": "Verified customer",
+            "rating": 5
+          }
+        },
+        "testimonial_7UwK6f": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>The fragrance is beautiful and long-lasting. I absolutely love it!</p>",
+            "customer_name": "Customer name",
+            "customer_role": "Verified customer",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_GttjMP",
+        "testimonial_44BbBc",
+        "testimonial_7UwK6f"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "heading": "What our customers say",
+        "subheading": "Real experiences from our customers"
+      }
     }
   },
   "order": [
@@ -96,6 +138,7 @@
     "hero_slideshow_rFPQRz",
     "featured_collection_EAJgy6",
     "image_with_text_zXDBBj",
-    "collection_list_tqUBgg"
+    "collection_list_tqUBgg",
+    "testimonials_FEyrmA"
   ]
 }
