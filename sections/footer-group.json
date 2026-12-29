@@ -13,12 +13,17 @@
   "sections": {
     "footer": {
       "type": "footer",
+      "settings": {
+        "background_color": "#000000",
+        "text_color": "#FFFFFF",
+        "copyright_text": "All rights reserved."
+      },
       "blocks": {
         "footer-links": {
           "type": "link_list",
           "settings": {
             "heading": "Quick links",
-            "menu": "footer"
+            "menu": ""
           }
         },
         "footer-newsletter": {
@@ -34,13 +39,7 @@
         "footer-social": {
           "type": "social",
           "settings": {
-            "heading": "Follow us",
-            "facebook_url": "shopify://pages/contact",
-            "instagram_url": "shopify://products/gift-card",
-            "tiktok_url": "",
-            "pinterest_url": "",
-            "youtube_url": "",
-            "x_url": ""
+            "heading": "Follow us"
           }
         },
         "footer-payments": {
@@ -56,15 +55,8 @@
         "footer-newsletter",
         "footer-social",
         "footer-payments"
-      ],
-      "settings": {
-        "background_color": "#000000",
-        "text_color": "#ffffff",
-        "copyright_text": "All rights reserved."
-      }
+      ]
     }
   },
-  "order": [
-    "footer"
-  ]
+  "order": ["footer"]
 }
